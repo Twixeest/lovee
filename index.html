@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обнимательный мишка ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, 
+                #ffe6f2 0%, 
+                #ffd1e8 20%, 
+                #ffb3d9 40%, 
+                #ff99cc 60%, 
+                #ff80bf 80%, 
+                #ff66b3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            color: #a64d79;
+            position: relative;
+            animation: gradientShift 20s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Анимированные частицы на фоне */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 25s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 0.5;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 0.5;
+                transform: translateY(10vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+        }
+
+        /* Контейнер с контентом */
+        .content-container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+        }
+
+        /* Основной текст */
+        .main-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            line-height: 1.3;
+            margin-bottom: 60px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+            padding: 0 15px;
+            color: #b33c66;
+            background: linear-gradient(45deg, #ff3385, #ff66b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: textAppear 1s ease 0.5s forwards, textGlow 3s ease-in-out 1.5s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(255, 51, 133, 0.3));
+            }
+            100% {
+                filter: drop-shadow(0 0 15px rgba(255, 102, 179, 0.6));
+            }
+        }
+
+        @keyframes textAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Кнопка "Обними меня" */
+        .hug-button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff85a2, #ff477e);
+            border: none;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 
+                0 15px 35px rgba(255, 71, 126, 0.5),
+                0 0 0 15px rgba(255, 255, 255, 0.1),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 10;
+            animation: buttonAppear 1s ease 1s forwards, pulse 2s infinite 1.5s, floatButton 3s ease-in-out 1.5s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes buttonAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes floatButton {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Анимация пульсации */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 
+                    0 15px 35px rgba(255, 71, 126, 0.5),
+                    0 0 0 15px rgba(255, 255, 255, 0.1),
+                    inset 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                transform: scale(1.08);
+                box-shadow: 
+                    0 20px 45px rgba(255, 71, 126, 0.7),
+                    0 0 0 18px rgba(255, 255, 255, 0.15),
+                    inset 0 0 40px rgba(255, 255, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 15px 35px rgba(255, 71, 126, 0.5),
+                    0 0 0 15px rgba(255, 255, 255, 0.1),
+                    inset 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .hug-button:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 
+                0 25px 50px rgba(255, 71, 126, 0.6),
+                0 0 0 20px rgba(255, 255, 255, 0.15),
+                inset 0 0 40px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Контейнер для медвежонка */
+        .bear-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 40px auto;
+            display: none;
+            z-index: 5;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Медвежонок-смайлик (создан с помощью CSS) */
+        .bear {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: bearAppear 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, 
+                       bearFloat 4s ease-in-out 2s infinite,
+                       bearHug 2.5s ease-in-out 2s infinite;
+            opacity: 0;
+            transform: scale(0.3) translateY(150px) rotate(-10deg);
+        }
+
+        /* Голова медведя */
+        .bear-face {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(145deg, #ffcc99, #ffb366);
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 -15px 30px rgba(0,0,0,0.15),
+                0 15px 35px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Уши медведя */
+        .bear-ear {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #ffcc99, #ffb366);
+            border-radius: 50%;
+            top: -15px;
+            z-index: -1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .bear-ear.left {
+            left: 20px;
+            transform: rotate(-5deg);
+        }
+
+        .bear-ear.right {
+            right: 20px;
+            transform: rotate(5deg);
+        }
+
+        /* Внутренняя часть уха */
+        .bear-ear-inner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(145deg, #ff9966, #ff7744);
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+        }
+
+        /* Глаза медведя */
+        .bear-eye {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background: #663300;
+            border-radius: 50%;
+            top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 -3px 5px rgba(0,0,0,0.3);
+        }
+
+        .bear-eye.left {
+            left: 45px;
+        }
+
+        .bear-eye.right {
+            right: 45px;
+        }
+
+        /* Блик в глазах */
+        .eye-sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, white 30%, transparent 70%);
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+            animation: eyeSparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes eyeSparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        /* Носик медведя */
+        .bear-nose {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: #663300;
+            border-radius: 40% 40% 50% 50%;
+            top: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 3px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Ротик медведя */
+        .bear-mouth {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            border-bottom: 5px solid #663300;
+            border-radius: 0 0 20px 20px;
+            top: 125px;
+            animation: smile 5s ease-in-out infinite;
+        }
+
+        @keyframes smile {
+            0%, 100% { width: 40px; }
+            50% { width: 45px; }
+        }
+
+        /* Щечки медведя */
+        .bear-cheek {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: radial-gradient(circle, rgba(255, 153, 102, 0.5) 30%, transparent 70%);
+            border-radius: 50%;
+            top: 110px;
+            animation: cheekBlush 4s ease-in-out infinite;
+        }
+
+        @keyframes cheekBlush {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .bear-cheek.left {
+            left: 35px;
+        }
+
+        .bear-cheek.right {
+            right: 35px;
+        }
+
+        /* Лапы медведя */
+        .bear-arm {
+            position: absolute;
+            width: 60px;
+            height: 100px;
+            background: linear-gradient(145deg, #ffcc99, #ffb366);
+            border-radius: 30px;
+            top: 140px;
+            z-index: -1;
+            transform-origin: top center;
+            box-shadow: 
+                inset 0 -8px 15px rgba(0,0,0,0.15),
+                0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .bear-arm.left {
+            left: -30px;
+            transform: rotate(70deg);
+        }
+
+        .bear-arm.right {
+            right: -30px;
+            transform: rotate(-70deg);
+        }
+
+        /* Ладошки */
+        .bear-paw {
+            position: absolute;
+            width: 40px;
+            height: 35px;
+            background: linear-gradient(145deg, #ff9966, #ff7744);
+            border-radius: 50%;
+            bottom: 0;
+            left: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.1);
+        }
+
+        .bear-paw:before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 25px;
+            background: linear-gradient(145deg, #ff9966, #ff7744);
+            border-radius: 50%;
+            top: -10px;
+        }
+
+        /* Анимация появления медвежонка */
+        @keyframes bearAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(150px) rotate(-10deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.1) translateY(-20px) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Анимация плавания медвежонка */
+        @keyframes bearFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-10px) rotate(-1deg);
+            }
+        }
+
+        /* Анимация объятий медвежонка */
+        @keyframes bearHug {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            30% {
+                transform: scale(1.08) rotate(2deg);
+            }
+            60% {
+                transform: scale(1.08) rotate(-2deg);
+            }
+        }
+
+        /* Активная анимация объятий */
+        .bear.active-hug .bear-arm.left {
+            animation: hugArms 2s ease-in-out;
+        }
+
+        .bear.active-hug .bear-arm.right {
+            animation: hugArmsRight 2s ease-in-out;
+        }
+
+        /* Анимация движения лап для объятий */
+        @keyframes hugArms {
+            0%, 100% {
+                transform: rotate(70deg);
+            }
+            50% {
+                transform: rotate(20deg);
+            }
+        }
+
+        @keyframes hugArmsRight {
+            0%, 100% {
+                transform: rotate(-70deg);
+            }
+            50% {
+                transform: rotate(-20deg);
+            }
+        }
+
+        /* Светящийся ореол вокруг медвежонка */
+        .bear-halo {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            animation: haloPulse 3s ease-in-out infinite;
+            z-index: -1;
+            opacity: 0;
+            display: none;
+        }
+
+        @keyframes haloPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Текст после объятий */
+        .hug-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            line-height: 1.4;
+            margin: 40px 0;
+            color: #b33c66;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textAppear2 1.5s ease 2s forwards;
+            padding: 0 20px;
+            max-width: 700px;
+            background: linear-gradient(45deg, #ff3385, #ff66b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: none;
+        }
+
+        .hug-text:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff66b3, transparent);
+            border-radius: 2px;
+        }
+
+        @keyframes textAppear2 {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Кнопка "Обнять ещё раз" */
+        .again-button {
+            background: linear-gradient(145deg, #ff85a2, #ff477e);
+            border: none;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.7rem;
+            padding: 18px 50px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            display: none;
+        }
+
+        .again-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .again-button:hover:before {
+            left: 100%;
+        }
+
+        .again-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 71, 126, 0.7);
+        }
+
+        /* Кнопка звука */
+        .sound-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+        }
+
+        .sound-button:hover {
+            transform: scale(1.15) rotate(10deg);
+            background: white;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .sound-icon {
+            width: 28px;
+            height: 28px;
+            background-color: #ff477e;
+            mask-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHZpZXdCb3g9IjAgMCAyOCAyOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMgMTFWMTdIN0wxMiAyMlY2TDcgMTFINVpNMTguNSAxNEMxOC41IDExLjczIDE3LjA3IDkuNzEgMTUgOS4xODFWMTguODFDMTcuMDcgMTguMjkgMTguNSAxNi4yNyAxOC41IDE0Wk0xNSA0Ljc5VjYuMDVDMTkuMzMgNi41OSAyMiA5LjA4IDIyIDE0QzIyIDE4LjkyIDE5LjMzIDIxLjQxIDE1IDIxLjk1VjIzLjIxQzIwLjQ4IDIyLjYyIDI0IDE5LjAzIDI0IDE0QzI0IDguOTcgMjAuNDggNS4zOCAxNSA0Ljc5WiIgZmlsbD0iI2ZmNDc3ZSIvPgo8L3N2Zz4=');
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            transition: all 0.3s ease;
+        }
+
+        .sound-button.muted .sound-icon {
+            background-color: #a64d79;
+            mask-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHZpZXdCb3g9IjAgMCAyOCAyOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMgMTFWMTdIN0wxMiAyMlY2TDcgMTFINVpNMTkgMTBMOSAyME0xOSAyMEw5IDEwIiBzdHJva2U9IiNhNjRkNzkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==');
+        }
+
+        /* Эффект конфетти */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #ff66b3;
+            opacity: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: 2.5rem;
+                margin-bottom: 50px;
+            }
+            
+            .hug-button {
+                width: 180px;
+                height: 180px;
+                font-size: 2.5rem;
+            }
+            
+            .bear-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .bear-face {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .bear-eye {
+                top: 55px;
+            }
+            
+            .bear-eye.left {
+                left: 40px;
+            }
+            
+            .bear-eye.right {
+                right: 40px;
+            }
+            
+            .bear-nose {
+                top: 90px;
+            }
+            
+            .bear-mouth {
+                top: 115px;
+            }
+            
+            .bear-cheek {
+                top: 100px;
+            }
+            
+            .bear-cheek.left {
+                left: 30px;
+            }
+            
+            .bear-cheek.right {
+                right: 30px;
+            }
+            
+            .bear-arm {
+                top: 130px;
+            }
+            
+            .hug-text {
+                font-size: 2.8rem;
+                margin: 30px 0;
+            }
+            
+            .again-button {
+                font-size: 1.5rem;
+                padding: 16px 40px;
+            }
+            
+            .sound-button {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .main-text {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            .hug-button {
+                width: 160px;
+                height: 160px;
+                font-size: 2.2rem;
+            }
+            
+            .bear-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .bear-face {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .bear-eye {
+                width: 20px;
+                height: 30px;
+                top: 50px;
+            }
+            
+            .bear-eye.left {
+                left: 35px;
+            }
+            
+            .bear-eye.right {
+                right: 35px;
+            }
+            
+            .bear-nose {
+                top: 80px;
+                width: 25px;
+                height: 15px;
+            }
+            
+            .bear-mouth {
+                top: 100px;
+                width: 35px;
+            }
+            
+            .bear-cheek {
+                top: 85px;
+            }
+            
+            .bear-cheek.left {
+                left: 25px;
+            }
+            
+            .bear-cheek.right {
+                right: 25px;
+            }
+            
+            .bear-arm {
+                top: 115px;
+                width: 50px;
+                height: 85px;
+            }
+            
+            .bear-arm.left {
+                left: -25px;
+            }
+            
+            .bear-arm.right {
+                right: -25px;
+            }
+            
+            .hug-text {
+                font-size: 2.3rem;
+            }
+            
+            .again-button {
+                font-size: 1.3rem;
+                padding: 14px 35px;
+            }
+            
+            .sound-button {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные частицы на фоне -->
+    <div class="particles-container" id="particles-container"></div>
+    
+    <!-- Кнопка звука -->
+    <button class="sound-button" id="soundButton">
+        <div class="sound-icon"></div>
+    </button>
+    
+    <!-- Основной контент -->
+    <div class="content-container">
+        <div class="main-text" id="mainText">
+            Нажми кнопку ниже, и мишка тебя обнимет ♡
+        </div>
+        
+        <button class="hug-button" id="hugButton">Обними меня</button>
+        
+        <div class="bear-container" id="bearContainer">
+            <div class="bear-halo" id="bearHalo"></div>
+            <div class="bear" id="bear">
+                <!-- Уши -->
+                <div class="bear-ear left">
+                    <div class="bear-ear-inner"></div>
+                </div>
+                <div class="bear-ear right">
+                    <div class="bear-ear-inner"></div>
+                </div>
+                
+                <!-- Лицо -->
+                <div class="bear-face">
+                    <!-- Глаза -->
+                    <div class="bear-eye left">
+                        <div class="eye-sparkle"></div>
+                    </div>
+                    <div class="bear-eye right">
+                        <div class="eye-sparkle"></div>
+                    </div>
+                    
+                    <!-- Носик -->
+                    <div class="bear-nose"></div>
+                    
+                    <!-- Ротик -->
+                    <div class="bear-mouth"></div>
+                    
+                    <!-- Щечки -->
+                    <div class="bear-cheek left"></div>
+                    <div class="bear-cheek right"></div>
+                </div>
+                
+                <!-- Лапы -->
+                <div class="bear-arm left">
+                    <div class="bear-paw"></div>
+                </div>
+                <div class="bear-arm right">
+                    <div class="bear-paw"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hug-text" id="hugText"></div>
+        
+        <button class="again-button" id="againButton">Обнять ещё раз</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы страницы
+            const hugButton = document.getElementById('hugButton');
+            const againButton = document.getElementById('againButton');
+            const bearContainer = document.getElementById('bearContainer');
+            const bearHalo = document.getElementById('bearHalo');
+            const bear = document.getElementById('bear');
+            const hugText = document.getElementById('hugText');
+            const mainText = document.getElementById('mainText');
+            const soundButton = document.getElementById('soundButton');
+            const particlesContainer = document.getElementById('particles-container');
+            
+            // Состояние звука
+            let soundEnabled = true;
+            let hugActive = false;
+            
+            // Создаем анимированные частицы на фоне
+            function createParticles() {
+                const colors = ['#ff66b3', '#ff99cc', '#ffb3d9', '#ff80bf', '#ff3385'];
+                
+                for (let i = 0; i < 40; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Случайная позиция
+                    particle.style.left = `${Math.random() * 100}%`;
+                    
+                    // Случайный размер
+                    const size = Math.random() * 25 + 10;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Случайный цвет
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const opacity = Math.random() * 0.4 + 0.1;
+                    particle.style.backgroundColor = color;
+                    particle.style.opacity = opacity;
+                    
+                    // Случайная задержка и продолжительность
+                    const delay = Math.random() * 20;
+                    const duration = Math.random() * 20 + 20;
+                    particle.style.animationDelay = `${delay}s`;
+                    particle.style.animationDuration = `${duration}s`;
+                    
+                    // Случайная форма (круг или сердечко)
+                    if (Math.random() > 0.7) {
+                        particle.style.borderRadius = '0';
+                        particle.style.transform = 'rotate(45deg)';
+                        particle.style.width = `${size}px`;
+                        particle.style.height = `${size}px`;
+                        
+                        // Создаем псевдоэлементы для сердечка
+                        const before = document.createElement('div');
+                        before.style.position = 'absolute';
+                        before.style.width = `${size}px`;
+                        before.style.height = `${size}px`;
+                        before.style.backgroundColor = color;
+                        before.style.borderRadius = '50%';
+                        before.style.top = `-${size/2}px`;
+                        before.style.left = '0';
+                        particle.appendChild(before);
+                        
+                        const after = document.createElement('div');
+                        after.style.position = 'absolute';
+                        after.style.width = `${size}px`;
+                        after.style.height = `${size}px`;
+                        after.style.backgroundColor = color;
+                        after.style.borderRadius = '50%';
+                        after.style.top = '0';
+                        after.style.left = `-${size/2}px`;
+                        particle.appendChild(after);
+                    }
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Функция для создания конфетти
+            function createConfetti() {
+                const confettiCount = 40;
+                const colors = ['#ff66b3', '#ff99cc', '#ffb3d9', '#ff80bf', '#ff3385'];
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Случайная позиция
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.top = `${Math.random() * 100}%`;
+                    
+                    // Случайный цвет
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Случайный размер
+                    const size = Math.random() * 10 + 5;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    // Анимация
+                    const duration = Math.random() * 2 + 1;
+                    const delay = Math.random() * 0.5;
+                    confetti.style.animation = `confettiFall ${duration}s ease-out ${delay}s forwards`;
+                    
+                    // Создаем анимацию для этого конфетти
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes confettiFall {
+                            0% {
+                                opacity: 1;
+                                transform: translateY(-100px) rotate(0deg) scale(1);
+                            }
+                            100% {
+                                opacity: 0;
+                                transform: translateY(100vh) rotate(${Math.random() * 720 - 360}deg) scale(0);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Удаляем конфетти после анимации
+                    setTimeout(() => {
+                        confetti.remove();
+                        style.remove();
+                    }, (duration + delay) * 1000);
+                }
+            }
+            
+            // Функция для создания звука объятий
+            function createHugSound() {
+                if (!soundEnabled) return;
+                
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Создаем осциллятор для мягкого звука
+                    const oscillator = audioContext.createOscillator();
+                    oscillator.type = 'sine';
+                    
+                    // Настройка частоты для звука "объятий"
+                    const now = audioContext.currentTime;
+                    oscillator.frequency.setValueAtTime(180, now);
+                    oscillator.frequency.exponentialRampToValueAtTime(120, now + 0.3);
+                    oscillator.frequency.exponentialRampToValueAtTime(150, now + 0.6);
+                    oscillator.frequency.exponentialRampToValueAtTime(100, now + 0.9);
+                    oscillator.frequency.exponentialRampToValueAtTime(130, now + 1.2);
+                    
+                    // Создаем GainNode для контроля громкости
+                    const gainNode = audioContext.createGain();
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.12, now + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
+                    
+                    // Подключаем
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    // Запускаем и останавливаем
+                    oscillator.start(now);
+                    oscillator.stop(now + 1.5);
+                } catch (e) {
+                    console.log("Звук недоступен");
+                }
+            }
+            
+            // Функция для запуска анимации объятий
+            function startHugAnimation() {
+                if (hugActive) return;
+                hugActive = true;
+                
+                // Скрываем кнопку "Обнять ещё раз" если она была видна
+                againButton.style.display = 'none';
+                againButton.style.opacity = '0';
+                
+                // Плавно скрываем кнопку и основной текст
+                hugButton.style.opacity = '0';
+                hugButton.style.transform = 'scale(0.5) translateY(20px)';
+                hugButton.style.pointerEvents = 'none';
+                hugButton.style.animation = 'none';
+                
+                mainText.style.opacity = '0';
+                mainText.style.transform = 'translateY(-30px) scale(0.9)';
+                mainText.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                
+                // Создаем конфетти-эффект
+                createConfetti();
+                
+                // Показываем медвежонка через небольшую задержку
+                setTimeout(() => {
+                    hugButton.style.display = 'none';
+                    mainText.style.display = 'none';
+                    
+                    bearContainer.style.display = 'block';
+                    bearHalo.style.display = 'block';
+                    
+                    // Добавляем класс для анимации объятий
+                    bear.classList.add('active-hug');
+                    
+                    // Устанавливаем текст объятий и показываем его
+                    hugText.textContent = "Обнимаю тебя крепко-крепко! Ты самая лучшая! ♡";
+                    hugText.style.display = 'block';
+                    
+                    // Воспроизводим звук
+                    createHugSound();
+                    
+                    // Создаем дополнительные частицы
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(() => {
+                            createParticles();
+                        }, i * 200);
+                    }
+                    
+                    // Показываем кнопку "Обнять ещё раз" через 3 секунды
+                    setTimeout(() => {
+                        againButton.style.display = 'block';
+                        setTimeout(() => {
+                            againButton.style.opacity = '1';
+                            againButton.style.animation = 'buttonAppear2 1s ease forwards';
+                        }, 50);
+                    }, 3000);
+                    
+                }, 800);
+            }
+            
+            // Функция для сброса анимации
+            function resetAnimation() {
+                hugActive = false;
+                
+                // Скрываем медвежонка, ореол и текст объятий
+                bearContainer.style.display = 'none';
+                bearHalo.style.display = 'none';
+                hugText.style.display = 'none';
+                hugText.textContent = '';
+                bear.classList.remove('active-hug');
+                
+                // Скрываем кнопку "Обнять ещё раз"
+                againButton.style.display = 'none';
+                againButton.style.opacity = '0';
+                
+                // Показываем основную кнопку и текст
+                hugButton.style.display = 'flex';
+                mainText.style.display = 'block';
+                
+                // Возвращаем прозрачность и анимации
+                setTimeout(() => {
+                    hugButton.style.opacity = '1';
+                    hugButton.style.transform = 'scale(1) translateY(0)';
+                    hugButton.style.pointerEvents = 'auto';
+                    hugButton.style.animation = 'buttonAppear 0.5s ease forwards, pulse 2s infinite 0.5s, floatButton 3s ease-in-out 0.5s infinite';
+                    
+                    mainText.style.opacity = '1';
+                    mainText.style.transform = 'translateY(0) scale(1)';
+                }, 50);
+                
+                // Создаем немного конфетти при сбросе
+                setTimeout(() => {
+                    createConfetti();
+                }, 300);
+            }
+            
+            // Обработчики событий
+            hugButton.addEventListener('click', startHugAnimation);
+            againButton.addEventListener('click', resetAnimation);
+            
+            // Обработчик для кнопки звука
+            soundButton.addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                
+                if (soundEnabled) {
+                    soundButton.classList.remove('muted');
+                    // Проигрываем тестовый звук
+                    setTimeout(() => createHugSound(), 100);
+                } else {
+                    soundButton.classList.add('muted');
+                }
+            });
+            
+            // Создаем частицы на фоне
+            createParticles();
+            
+            // Для мобильных устройств добавляем touch-оптимизацию
+            hugButton.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95) translateY(0)';
+            });
+            
+            hugButton.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1) translateY(0)';
+                startHugAnimation();
+            });
+            
+            againButton.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95) translateY(0)';
+            });
+            
+            againButton.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1) translateY(0)';
+                resetAnimation();
+            });
+            
+            // Добавляем анимацию при загрузке страницы
+            setTimeout(() => {
+                mainText.style.opacity = '1';
+                mainText.style.transform = 'translateY(0) scale(1)';
+                mainText.style.transition = 'all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                
+                hugButton.style.opacity = '1';
+                hugButton.style.transform = 'scale(1) translateY(0)';
+                hugButton.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s';
+                
+                // Создаем легкий конфетти-эффект при загрузке
+                setTimeout(() => {
+                    createConfetti();
+                }, 1000);
+            }, 300);
+            
+            // Добавляем интерактивные сердечки при клике
+            document.addEventListener('click', function(e) {
+                if (e.target === hugButton || e.target === againButton || e.target === soundButton) return;
+                
+                // Создаем сердечко в месте клика
+                const colors = ['#ff66b3', '#ff99cc', '#ffb3d9', '#ff80bf', '#ff3385'];
+                const heart = document.createElement('div');
+                heart.classList.add('confetti');
+                
+                heart.style.left = `${e.clientX}px`;
+                heart.style.top = `${e.clientY}px`;
+                
+                // Случайный цвет
+                heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Случайный размер
+                const size = Math.random() * 15 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // Анимация
+                heart.style.animation = `clickHeart 1.5s ease-out forwards`;
+                
+                // Создаем анимацию для этого сердечка
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes clickHeart {
+                        0% {
+                            opacity: 0.8;
+                            transform: translate(-50%, -50%) scale(0);
+                        }
+                        20% {
+                            opacity: 1;
+                            transform: translate(-50%, -50%) scale(1.2);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: translate(-50%, -100px) scale(0);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(heart);
+                
+                // Удаляем сердечко после анимации
+                setTimeout(() => {
+                    heart.remove();
+                    style.remove();
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
